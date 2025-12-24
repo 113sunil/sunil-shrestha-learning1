@@ -1,22 +1,22 @@
 import { test, expect } from '@playwright/test';
 
-test('test', async ({ page }) => {
-  await page.goto('https://demo.playwright.dev/todomvc/#/');
-  await page.getByRole('textbox', { name: 'What needs to be done?' }).fill('feed the cow');
-  await page.getByRole('textbox', { name: 'What needs to be done?' }).press('Enter');
-  await page.getByRole('textbox', { name: 'What needs to be done?' }).fill('cook the food');
-  await page.getByRole('textbox', { name: 'What needs to be done?' }).press('Enter');
-  await page.getByRole('textbox', { name: 'What needs to be done?' }).click();
-  await page.getByRole('textbox', { name: 'What needs to be done?' }).fill('go to the mountains');
-  await page.getByRole('textbox', { name: 'What needs to be done?' }).press('Enter');
-  await expect(page.getByTestId('todo-title')).toHaveCount(3);
-  await page
-    .getByRole('listitem')
-    .filter({ hasText: 'feed the cow' })
-    .getByLabel('Toggle Todo')
-    .check();
-  await page.getByRole('link', { name: 'Active' }).click();
-  await expect(page.getByTestId('todo-title')).toHaveCount(2);
-  await page.getByRole('link', { name: 'Completed' }).click();
-  await expect(page.getByTestId('todo-title')).toHaveCount(1);
+test('Create a admin', async ({ page }) => {
+  await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index');
+  await page.getByRole('link', { name: 'Admin' }).click();
+  await page.getByRole('button', { name: ' Add' }).click();
+  await page.locator('.oxd-icon.bi-caret-down-fill.oxd-select-text--arrow').first().click();
+  await page.getByRole('option', { name: 'Admin' }).click();
+  await page.locator('div:nth-child(3) > .oxd-input-group > div:nth-child(2) > .oxd-select-wrapper > .oxd-select-text > .oxd-select-text--after > .oxd-icon').click();
+  await page.getByRole('option', { name: 'Enabled' }).click();
+  await page.getByRole('textbox', { name: 'Type for hints...' }).click();
+  await page.getByRole('textbox', { name: 'Type for hints...' }).fill('S');
+  await page.getByText('Angel Carlos Perez947').click();
+  await page.getByRole('textbox').nth(2).click();
+  await page.getByRole('textbox').nth(2).fill('super');
+  await page.getByRole('textbox').nth(3).click();
+  await page.getByRole('textbox').nth(3).fill('0000000a');
+  await page.getByRole('textbox').nth(4).click();
+  await page.getByRole('textbox').nth(4).fill('0000000a');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByRole('table')).toContainText('super');
 });
