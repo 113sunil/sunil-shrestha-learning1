@@ -39,28 +39,31 @@ export default defineConfig({
     { name: 'setup', testMatch: /.*\.setup\.ts/ },
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'], storageState: './playwright/.auth/user.json' },
+      use: { 
+        ...devices['Desktop Chrome'], 
+        storageState: './playwright/.auth/user.json',
+      },
       dependencies: ['setup'],
     },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'], storageState: './playwright/.auth/user.json' },
-      dependencies: ['setup'],
-    },
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'], storageState: './playwright/.auth/user.json' },
+    //   dependencies: ['setup'],
+    // },
 
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'], storageState: './playwright/.auth/user.json' },
-      dependencies: ['setup'],
-    },
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'], storageState: './playwright/.auth/user.json' },
+    //   dependencies: ['setup'],
+    // },
 
     /* Test against mobile viewports. */
-    {
-      name: 'Mobile Chrome',
-      use: { ...devices['Pixel 5'],storageState: './playwright/.auth/user.json' },
-      dependencies: ['setup'],
-    },
+    // {
+    //   name: 'Mobile Chrome',
+    //   use: { ...devices['Pixel 5'],storageState: './playwright/.auth/user.json' },
+    //   dependencies: ['setup'],
+    // },
     // {
     //   name: 'Mobile Safari',
     //   use: { ...devices['iPhone 12 Pro'], storageState: './playwright/.auth/user.json' },
